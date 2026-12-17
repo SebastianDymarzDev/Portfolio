@@ -1,0 +1,45 @@
+<section id="skills" class="skills">
+  <img class="blur-shape shadow" src="images/background/31_green_shadow_skills_portfolio.webp" alt="" />
+
+  <div class="container skills-inner">
+    <ul class="skill-grid">
+      @for (skill of skills; track skill.name) {
+      <li>
+        <img [src]="'images/skills/' + skill.icon" alt="" />
+        <span>{{ skill.name }}</span>
+      </li>
+      }
+      <li class="learning">
+        <span class="learning-icon" aria-hidden="true"></span>
+        <span>Stetig am Lernen</span>
+        <div class="bubble">
+          <p>Ich habe ein besonderes Interesse am Lernen</p>
+          <div class="bubble-skills">
+            <div>
+              <img src="images/skills/python_color.svg" alt="" />
+              <span>Python</span>
+            </div>
+            <div>
+              <img src="images/skills/django_color.svg" alt="" />
+              <span>Django</span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="text">
+      <h2 class="section-title">Meine Skills</h2>
+      <p>
+        Diese Technologien habe ich in meinen Projekten eingesetzt, vom Layout mit HTML und CSS bis zur Anwendung mit
+        Angular und TypeScript. Unten im Portfolio siehst du sie im Einsatz.
+      </p>
+      <h3>Suchst du nach <span>weiteren Skills</span>?</h3>
+      <p>
+        Gerade erweitere ich mein Wissen im Backend, und neue Frameworks lerne ich gern dazu. Schreib mir, was du
+        brauchst.
+      </p>
+      <a href="#contact" class="btn btn-green">Kontakt aufnehmen</a>
+    </div>
+  </div>
+</section>

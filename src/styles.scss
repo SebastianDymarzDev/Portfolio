@@ -1,1 +1,174 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-v24-latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-v24-latin-700.woff2') format('woff2');
+}
+
+:root {
+  --bg: #141d2f;
+  --bg-light: #1c2539;
+  --green: #70e61c;
+  --purple: #9747ff;
+  --red: #e61c40;
+  --white: #ffffff;
+  --grey: #b2b2b2;
+  --header-height: 103px;
+  --page-padding: clamp(24px, 6.7vw, 96px);
+  --content-width: 1440px;
+  /* Abstand vom Bildschirmrand bis zum Inhalt, ab 1440px > 0 */
+  --edge: max(0px, (100% - var(--content-width)) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  color: var(--white);
+  background-color: var(--bg);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  position: relative;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+.section-title {
+  font-size: clamp(48px, 6.5vw, 90px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Blur-Flecken aus public/images/background */
+.blur-shape {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Logo: punktloses i mit lila Punkt (Header und Footer) */
+.logo-i {
+  position: relative;
+  color: var(--white);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.22em;
+    width: 0.19em;
+    height: 0.19em;
+    background-color: var(--purple);
+    transform: translateX(-50%);
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 23px;
+  color: var(--white);
+  background: none;
+  cursor: pointer;
+  transition:
+    transform 125ms ease,
+    background-color 125ms ease,
+    box-shadow 125ms ease;
+
+  &:disabled {
+    background-color: var(--grey);
+    border-color: var(--grey);
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn-green {
+  background-color: var(--green);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+  &:hover:not(:disabled) {
+    background-color: var(--purple);
+    transform: scale(1.12);
+  }
+}
+
+.btn-purple {
+  background-color: var(--purple);
+
+  &:hover {
+    background-color: var(--green);
+  }
+}
+
+.btn-outline {
+  border-color: var(--green);
+
+  &:hover {
+    background-color: var(--green);
+  }
+}
+
+/* Markierung für Inhalte, die noch ersetzt werden müssen */
+.placeholder {
+  outline: 1px dashed rgba(255, 196, 0, 0.7);
+  outline-offset: 4px;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--grey);
+  background-color: var(--bg-light);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+}

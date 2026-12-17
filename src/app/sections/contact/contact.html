@@ -1,0 +1,84 @@
+<section id="contact" class="contact">
+  <img class="blur-shape shadow" src="images/background/33_purple_shadow_footer.webp" alt="" />
+
+  <div class="container">
+    <h2 class="section-title">Kontakt</h2>
+
+    <div class="contact-inner">
+      <div class="text">
+        <h3>Hast du ein Problem zu lösen?</h3>
+        <p>
+          Ich suche eine Stelle in der IT. Im Frontend bin ich zu Hause, gerade arbeite ich mich ins Backend ein, und
+          auch für andere Bereiche bin ich offen. Erzähl mir, woran du arbeitest, und wir schauen gemeinsam, ob es
+          passt.
+        </p>
+        <p>Du suchst Verstärkung für dein IT-Team? <strong>Schreib mir!</strong></p>
+      </div>
+
+      <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+        <div class="field" [class.error]="showError(name)" [class.valid]="showValid(name)">
+          <input type="text" name="name" placeholder="Dein Name" required [pattern]="notBlankPattern"
+            [(ngModel)]="data.name" #name="ngModel" />
+          <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
+          <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
+          @if (showError(name)) {
+          <span class="error-msg">Bitte gib deinen Namen ein</span>
+          }
+        </div>
+
+        <div class="field" [class.error]="showError(email)" [class.valid]="showValid(email)">
+          <input type="email" name="email" placeholder="Deine Email" required [pattern]="emailPattern"
+            [(ngModel)]="data.email" #email="ngModel" />
+          <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
+          <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
+          @if (showError(email)) {
+          <span class="error-msg">
+            @if (email.hasError('required')) {
+            Bitte gib deine E-Mail-Adresse ein
+            } @else {
+            Bitte gib eine gültige E-Mail-Adresse ein
+            }
+          </span>
+          }
+        </div>
+
+        <div class="field field-textarea" [class.error]="showError(message)" [class.valid]="showValid(message)">
+          <textarea name="message" placeholder="Deine Nachricht" rows="6" required [pattern]="notBlankPattern"
+            [(ngModel)]="data.message" #message="ngModel"></textarea>
+          <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
+          <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
+          @if (showError(message)) {
+          <span class="error-msg">Bitte gib deine Nachricht ein</span>
+          }
+        </div>
+
+        <div class="field" [class.error]="privacy.dirty && !data.privacy">
+          <label class="privacy">
+            <input type="checkbox" name="privacy" required [(ngModel)]="data.privacy" #privacy="ngModel" />
+            <span>
+              Ich habe die <a href="#" class="placeholder">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung
+              meiner Daten wie beschrieben zu.
+            </span>
+          </label>
+          @if (privacy.dirty && !data.privacy) {
+          <span class="error-msg">Bitte akzeptiere die Datenschutzerklärung.</span>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-green" [disabled]="contactForm.invalid">
+          Nachricht senden :)
+        </button>
+
+        @if (sent()) {
+        <p class="sent-note">Entwurf: Versand ist noch nicht eingerichtet.</p>
+        }
+      </form>
+    </div>
+
+    <button type="button" class="to-top" aria-label="Nach oben" (click)="scrollToTop()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section id="about-me" class="about">
+  <img class="blur-shape shadow" src="images/background/30_purple_shadow_about_me.webp" alt="" />
+
+  <div class="container about-inner">
+    <div class="text">
+      <h2 class="section-title">Über mich</h2>
+      <p>
+        Ich bin Quereinsteiger: Als Meister in der Montage und im Karosseriebau habe ich in der Autoindustrie mehrere
+        Teams mit bis zu 80 Mitarbeitern geführt. Jetzt mache ich mein langjähriges Interesse an der IT mit einer
+        Weiterbildung zum Beruf. Mich begeistert, wie man mit ein paar Zeilen Code echte Probleme löst, und meine PCs
+        baue ich bis heute selbst zusammen.
+      </p>
+
+      <ul>
+        @for (point of points; track point.icon) {
+        <li>
+          <img [src]="point.icon" alt="" />
+          <span>{{ point.text }}</span>
+        </li>
+        }
+      </ul>
+    </div>
+
+    <div class="photo-wrapper">
+      <!-- Platzhalter: hier kommt Sebastians Portraitfoto hin -->
+      <div class="photo-placeholder photo">Foto folgt</div>
+      <span class="line"></span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+.skills {
+  position: relative;
+  padding-block: 120px;
+  isolation: isolate;
+}
+
+.shadow {
+  left: calc(var(--edge) - 620px);
+  top: 200px;
+  width: 900px;
+}
+
+.skills-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  img {
+    width: 60px;
+    height: 60px;
+    transition: transform 125ms ease;
+
+    &:hover {
+      transform: translateY(-8px);
+    }
+  }
+
+  .learning {
+    position: relative;
+    color: var(--purple);
+    transition: color 125ms ease;
+
+    .learning-icon {
+      width: 60px;
+      height: 60px;
+      background-color: var(--purple);
+      mask: url('/images/skills/continually_learning.svg') center / contain no-repeat;
+      transition: background-color 125ms ease;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: calc(100% + 16px);
+      left: 50%;
+      z-index: 1;
+      width: max-content;
+      max-width: 280px;
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--bg);
+      background-color: var(--white);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 8px);
+      transition: all 125ms ease;
+      pointer-events: none;
+      text-align: center;
+
+      .bubble-skills {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-top: 12px;
+
+        div {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          font-size: 14px;
+          font-weight: 700;
+        }
+
+        img {
+          width: 40px;
+          height: 40px;
+          transform: none;
+        }
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        border: 10px solid transparent;
+        border-top-color: var(--white);
+        transform: translateX(-50%);
+      }
+    }
+
+    &:hover {
+      color: var(--white);
+
+      .learning-icon {
+        background-color: var(--white);
+      }
+
+      .bubble {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
+    }
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: 560px;
+  text-align: right;
+
+  p {
+    max-width: 420px;
+  }
+
+  .section-title {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 32px);
+      width: 50vw;
+      height: 4px;
+      background-color: var(--purple);
+    }
+  }
+
+  h3 {
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+
+    span {
+      color: var(--purple);
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .skills-inner {
+    flex-direction: column-reverse;
+  }
+
+  .text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}

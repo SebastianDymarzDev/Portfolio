@@ -1,0 +1,31 @@
+<section id="portfolio" class="portfolio">
+  <img class="blur-shape shadow-green" src="images/background/31_green_shadow_skills_portfolio.webp" alt="" />
+  <img class="blur-shape shadow-purple" src="images/background/32_purple_shadow_portfolio.webp" alt="" />
+
+  <div class="container">
+    <header class="intro">
+      <h2 class="section-title">Portfolio</h2>
+      <p>
+        Hier findest du eine Auswahl meiner Arbeiten. Probier die Projekte aus und sieh meine Skills in Aktion.
+      </p>
+    </header>
+
+    @for (project of projects; track project.title; let odd = $odd) {
+    <article class="project" [class.reverse]="odd">
+      <img class="project-image" [src]="project.image" [alt]="'Screenshot von ' + project.title" />
+
+      <div class="project-info">
+        <h3>{{ project.title }}</h3>
+        <p class="tech">{{ project.techStack }}</p>
+        <p>{{ project.description }}</p>
+        <div class="actions">
+          <a class="btn btn-purple" [class.placeholder]="!project.liveUrl" [attr.href]="project.liveUrl ?? '#'"
+            target="_blank" rel="noopener">Live-Test</a>
+          <a class="btn btn-outline" [class.placeholder]="!project.githubUrl" [attr.href]="project.githubUrl ?? '#'"
+            target="_blank" rel="noopener">Github</a>
+        </div>
+      </div>
+    </article>
+    }
+  </div>
+</section>

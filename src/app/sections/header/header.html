@@ -1,0 +1,18 @@
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="Zum Seitenanfang"
+      >Sebast<span class="logo-i">ı</span>a<span class="logo-accent">n</span></a
+    >
+
+    <nav>
+      <a href="#about-me">Über mich</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+    </nav>
+
+    <div class="lang-switch">
+      <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
+      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
