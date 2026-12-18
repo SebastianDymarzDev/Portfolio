@@ -20,10 +20,10 @@ export class Portfolio {
     {
       title: 'Join',
       image: 'images/portfolio/join.webp',
-      techStack: 'Angular | TypeScript | HTML | CSS | Firebase',
+      techStack: 'JavaScript | HTML | CSS | Firebase',
       description:
         'Aufgabenmanager nach dem Kanban-Prinzip. Aufgaben per Drag-and-drop erstellen und organisieren, Nutzern zuweisen und in Kategorien einteilen.',
-      liveUrl: null,
+      liveUrl: 'https://sebastian-dymarz.de/projekte/join/',
       githubUrl: 'https://github.com/SebastianDymarzDev/Join',
     },
     {
@@ -32,7 +32,7 @@ export class Portfolio {
       techStack: 'Angular | TypeScript | HTML | CSS | Supabase',
       description:
         'Eine Umfrage-App, mit der du eigene Umfragen erstellst, abstimmst und die Ergebnisse direkt ansehen kannst. Die Daten werden mit Supabase gespeichert.',
-      liveUrl: null,
+      liveUrl: 'https://sebastian-dymarz.de/projekte/poll-app/',
       githubUrl: 'https://github.com/SebastianDymarzDev/poll_app',
     },
     {
@@ -41,7 +41,7 @@ export class Portfolio {
       techStack: 'JavaScript | HTML | CSS',
       description:
         'Ein einfaches Jump-and-Run-Spiel auf Basis eines objektorientierten Ansatzes. Hilf Delauny, Münzen, Pfeile und Dosen zu sammeln. Level für Level geht es tiefer ins Reich der 180, bis zum großen Duell gegen König Bullseye I.',
-      liveUrl: null,
+      liveUrl: 'https://sebastian-dymarz.de/projekte/road-to-180/',
       githubUrl: 'https://github.com/SebastianDymarzDev/Road_to_180',
     },
     {
@@ -50,7 +50,7 @@ export class Portfolio {
       techStack: 'JavaScript | HTML | CSS | API',
       description:
         'Ein einfaches Nachschlagewerk auf Basis der PokéAPI, das Informationen zu Pokémon abruft und übersichtlich darstellt.',
-      liveUrl: null,
+      liveUrl: 'https://sebastian-dymarz.de/projekte/pokedex/',
       githubUrl: 'https://github.com/SebastianDymarzDev/pokedex',
     },
   ];

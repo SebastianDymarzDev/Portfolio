@@ -1,13 +1,13 @@
 <header>
   <div class="container header-inner">
-    <a href="#" class="logo" aria-label="Zum Seitenanfang"
+    <a routerLink="/" (click)="scrollToTop()" class="logo" aria-label="Zur Startseite"
       >Sebast<span class="logo-i">ı</span>a<span class="logo-accent">n</span></a
     >
 
     <nav>
-      <a href="#about-me">Über mich</a>
-      <a href="#skills">Skills</a>
-      <a href="#portfolio">Portfolio</a>
+      <a routerLink="/" fragment="about-me">Über mich</a>
+      <a routerLink="/" fragment="skills">Skills</a>
+      <a routerLink="/" fragment="portfolio">Portfolio</a>
     </nav>
 
     <div class="lang-switch">

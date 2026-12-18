@@ -1,24 +1,19 @@
 <section class="testimonials" aria-label="Referenzen">
-  <img
-    class="blur-shape shadow"
-    src="images/background/31_green_shadow_skills_portfolio.webp"
-    alt=""
-  />
+  <img class="blur-shape shadow" src="images/background/31_green_shadow_skills_portfolio.webp" alt="" />
 
   <div class="container">
     <div class="slide">
       <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-      <blockquote class="card placeholder">
+      <blockquote class="card">
         <p>{{ current().text }}</p>
         <footer>
           <span class="line"></span>
           <cite>{{ current().author }}</cite>
         </footer>
       </blockquote>
-      <!-- Platzhalter: Foto der Person -->
-      <div class="photo-placeholder avatar">Foto folgt</div>
     </div>
 
+    @if (testimonials.length > 1) {
     <div class="controls">
       <button type="button" class="arrow" aria-label="Vorherige Referenz" (click)="prev()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -26,13 +21,8 @@
         </svg>
       </button>
       @for (t of testimonials; track $index) {
-        <button
-          type="button"
-          class="dot"
-          [class.active]="$index === index()"
-          [attr.aria-label]="'Referenz ' + ($index + 1)"
-          (click)="goTo($index)"
-        ></button>
+      <button type="button" class="dot" [class.active]="$index === index()"
+        [attr.aria-label]="'Referenz ' + ($index + 1)" (click)="goTo($index)"></button>
       }
       <button type="button" class="arrow" aria-label="Nächste Referenz" (click)="next()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,5 +30,7 @@
         </svg>
       </button>
     </div>
+    }
+
   </div>
 </section>

@@ -1,22 +1,29 @@
-import { Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 interface ContactData {
   name: string;
   email: string;
   message: string;
   privacy: boolean;
+  website: string; // Honeypot gegen Spam-Bots, bleibt bei Menschen leer
 }
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
 export class Contact {
-  protected readonly data: ContactData = { name: '', email: '', message: '', privacy: false };
-  protected readonly sent = signal(false);
+  private readonly http = inject(HttpClient);
+
+  protected readonly data: ContactData = { name: '', email: '', message: '', privacy: false, website: '' };
+  protected readonly status = signal<SendStatus>('idle');
 
   /** Mindestens ein Zeichen, das kein Leerzeichen ist. */
   protected readonly notBlankPattern = '.*\\S.*';
@@ -34,15 +41,19 @@ export class Contact {
     return !!field.valid && (!!field.dirty || !!field.touched);
   }
 
-  // Versand ist noch nicht angebunden (z. B. PHP-Mailer oder Formular-Service folgt).
   protected onSubmit(form: NgForm): void {
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;
     }
-    console.log('Kontaktformular (noch ohne Versand):', this.data);
-    this.sent.set(true);
-    form.resetForm({ name: '', email: '', message: '', privacy: false });
+    this.status.set('sending');
+    this.http.post('/send-mail.php', this.data).subscribe({
+      next: () => {
+        this.status.set('success');
+        form.resetForm({ name: '', email: '', message: '', privacy: false, website: '' });
+      },
+      error: () => this.status.set('error'),
+    });
   }
 
   protected scrollToTop(): void {

@@ -1,15 +1,13 @@
 <footer>
   <div class="container footer-inner">
     <div class="brand">
-      <a href="#" class="logo" aria-label="Zum Seitenanfang">Sebast<span class="logo-i">ı</span>a<span
+      <a routerLink="/" (click)="scrollToTop()" class="logo" aria-label="Zur Startseite">Sebast<span class="logo-i">ı</span>a<span
           class="logo-accent">n</span></a>
-      <!-- Platzhalter: Impressum-Seite folgt -->
-      <a href="#" class="legal placeholder">Impressum</a>
+     <a routerLink="/impressum" class="legal">Impressum</a>
     </div>
 
     <p class="copyright">&copy; Sebastian Dymarz {{ year }}</p>
 
-    <!-- Platzhalter: Links und Mail-Adresse folgen -->
     <div class="socials">
       <a href="https://github.com/SebastianDymarzDev" target="_blank" rel="noopener"
         aria-label="GitHub-Profil von Sebastian Dymarz"><img src="images/hero/git.svg" alt="" /></a>

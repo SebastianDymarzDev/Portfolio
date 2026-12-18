@@ -28,20 +28,22 @@
 .photo-wrapper {
   position: relative;
   flex: 0 0 auto;
-  width: min(36%, 480px);
-  aspect-ratio: 5 / 6;
+  width: min(32%, 420px);
+  aspect-ratio: 554 / 780;
 }
 
 .photo-shadow {
-  left: -25%;
-  top: 10%;
-  width: 150%;
+  left: -40%;
+  top: -15%;
+  width: 170%;
+  max-width: none;
 }
 
 .hero-photo {
   width: 100%;
   height: 100%;
-  border-radius: 24px;
+  object-fit: contain;
+  object-position: bottom;
 }
 
 .intro {

@@ -56,7 +56,8 @@
           <label class="privacy">
             <input type="checkbox" name="privacy" required [(ngModel)]="data.privacy" #privacy="ngModel" />
             <span>
-              Ich habe die <a href="#" class="placeholder">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung
+              Ich habe die <a routerLink="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und stimme der
+              Verarbeitung
               meiner Daten wie beschrieben zu.
             </span>
           </label>
@@ -65,12 +66,18 @@
           }
         </div>
 
-        <button type="submit" class="btn btn-green" [disabled]="contactForm.invalid">
-          Nachricht senden :)
+                <!-- Honeypot: fuer Menschen unsichtbar, Bots fuellen es aus -->
+        <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+          [(ngModel)]="data.website" />
+
+        <button type="submit" class="btn btn-green" [disabled]="contactForm.invalid || status() === 'sending'">
+          {{ status() === 'sending' ? 'Wird gesendet …' : 'Nachricht senden :)' }}
         </button>
 
-        @if (sent()) {
-        <p class="sent-note">Entwurf: Versand ist noch nicht eingerichtet.</p>
+        @if (status() === 'success') {
+        <p class="sent-note">Danke für deine Nachricht! Ich melde mich so schnell wie möglich.</p>
+        } @else if (status() === 'error') {
+        <p class="sent-note error">Das Senden hat nicht geklappt. Schreib mir gern direkt an info&#64;sebastian-dymarz.de.</p>
         }
       </form>
     </div>

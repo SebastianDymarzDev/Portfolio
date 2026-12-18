@@ -1,3 +1,15 @@
 import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { LegalNotice } from './pages/legal-notice/legal-notice';
+import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', component: Home, title: 'Sebastian Dymarz | Frontend-Entwickler' },
+  { path: 'impressum', component: LegalNotice, title: 'Impressum | Sebastian Dymarz' },
+  {
+    path: 'datenschutz',
+    component: PrivacyPolicy,
+    title: 'Datenschutzerklärung | Sebastian Dymarz',
+  },
+  { path: '**', redirectTo: '' },
+];
