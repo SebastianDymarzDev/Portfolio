@@ -85,6 +85,83 @@ nav {
   }
 }
 
+/* Burger-Button: auf dem Desktop versteckt */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  span {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--white);
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease;
+  }
+
+  /* Offen: aus den drei Strichen wird ein X */
+  &.open span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+  }
+
+  &.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.open span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+  }
+}
+
+/* Menue-Overlay unter dem Header: Block mittig, Eintraege linksbuendig (wie Figma) */
+.mobile-menu {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  display: grid;
+  justify-content: center;
+  align-content: start;
+  justify-items: start;
+  gap: 29px;
+  margin: 0;
+  padding-top: 187px; /* in Figma 290px ab Oberkante, minus Header */
+  background-color: #3f4655;
+
+  a {
+    font-size: 20px;
+  }
+}
+
+.mobile-lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+
+  button {
+    padding: 0;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--white);
+    background: none;
+    cursor: pointer;
+
+    &.active {
+      font-weight: 700;
+      color: var(--green);
+    }
+  }
+}
+
 @media (max-width: 900px) {
   nav {
     gap: 16px;
@@ -93,5 +170,16 @@ nav {
     a {
       font-size: 16px;
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner > nav,
+  .lang-switch {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
   }
 }

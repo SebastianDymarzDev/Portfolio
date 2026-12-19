@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../../i18n/language.service';
 
 interface ContactData {
   name: string;
@@ -21,6 +22,7 @@ type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 })
 export class Contact {
   private readonly http = inject(HttpClient);
+  protected readonly t = inject(LanguageService).t;
 
   protected readonly data: ContactData = { name: '', email: '', message: '', privacy: false, website: '' };
   protected readonly status = signal<SendStatus>('idle');

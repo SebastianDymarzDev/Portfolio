@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { LanguageService } from '../../i18n/language.service';
 
 interface AboutPoint {
   icon: string;
@@ -11,18 +12,11 @@ interface AboutPoint {
   styleUrl: './about-me.scss',
 })
 export class AboutMe {
-  protected readonly points: AboutPoint[] = [
-    {
-      icon: 'images/about_me/location_g.svg',
-      text: 'Ich wohne in Wittingen (Niedersachsen) und suche eine Stelle in der Region. Für spannende Projekte bin ich auch offen für Remote-Arbeit.',
-    },
-    {
-      icon: 'images/about_me/light_g.svg',
-      text: 'Ich lerne ständig dazu und erweitere aktuell meine Kenntnisse im Backend. Als Nächstes stehen Weiterbildungen zum DevSecOps Engineer und im Agentic Engineering an.',
-    },
-    {
-      icon: 'images/about_me/puzzle_g.svg',
-      text: 'Ich gehe Probleme strukturiert an: zerlegen, ausprobieren, dranbleiben. Aus jeder Herausforderung lerne ich dazu, und wenn es weiterhilft, suche ich den Austausch im Team.',
-    },
-  ];
+  protected readonly t = inject(LanguageService).t;
+
+  protected readonly points = computed<AboutPoint[]>(() => [
+    { icon: 'images/about_me/location_g.svg', text: this.t().aboutMe.location },
+    { icon: 'images/about_me/light_g.svg', text: this.t().aboutMe.learning },
+    { icon: 'images/about_me/puzzle_g.svg', text: this.t().aboutMe.problemSolving },
+  ]);
 }

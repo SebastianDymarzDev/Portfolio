@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../i18n/language.service';
 
 interface Skill {
   name: string;
@@ -11,6 +12,8 @@ interface Skill {
   styleUrl: './skills.scss',
 })
 export class Skills {
+  protected readonly t = inject(LanguageService).t;
+
   // Vorerst die Skills aus der Figma-Vorlage.
   protected readonly skills: Skill[] = [
     { name: 'HTML', icon: 'html.svg' },

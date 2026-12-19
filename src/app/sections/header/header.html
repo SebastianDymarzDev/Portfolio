@@ -1,18 +1,46 @@
 <header>
   <div class="container header-inner">
-    <a routerLink="/" (click)="scrollToTop()" class="logo" aria-label="Zur Startseite"
+    <a routerLink="/" (click)="scrollToTop()" class="logo" [attr.aria-label]="t().header.home"
       >Sebast<span class="logo-i">ı</span>a<span class="logo-accent">n</span></a
     >
 
     <nav>
-      <a routerLink="/" fragment="about-me">Über mich</a>
-      <a routerLink="/" fragment="skills">Skills</a>
-      <a routerLink="/" fragment="portfolio">Portfolio</a>
+      <a routerLink="/" fragment="about-me">{{ t().header.aboutMe }}</a>
+      <a routerLink="/" fragment="skills">{{ t().header.skills }}</a>
+      <a routerLink="/" fragment="portfolio">{{ t().header.portfolio }}</a>
     </nav>
 
     <div class="lang-switch">
       <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
       <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
     </div>
+
+    <!-- Burger-Button, nur mobil sichtbar -->
+    <button
+      type="button"
+      class="burger"
+      [class.open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? t().header.closeMenu : t().header.openMenu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
+
+  @if (menuOpen()) {
+    <nav class="mobile-menu">
+      <a routerLink="/" fragment="about-me" (click)="closeMenu()">{{ t().header.aboutMe }}</a>
+      <a routerLink="/" fragment="skills" (click)="closeMenu()">{{ t().header.skills }}</a>
+      <a routerLink="/" fragment="portfolio" (click)="closeMenu()">{{ t().header.portfolio }}</a>
+      <a routerLink="/" fragment="contact" (click)="closeMenu()">{{ t().header.contact }}</a>
+      <div class="mobile-lang">
+        <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
+        <span>/</span>
+        <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      </div>
+    </nav>
+  }
 </header>

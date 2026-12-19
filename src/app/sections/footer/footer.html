@@ -1,20 +1,20 @@
 <footer>
   <div class="container footer-inner">
     <div class="brand">
-      <a routerLink="/" (click)="scrollToTop()" class="logo" aria-label="Zur Startseite">Sebast<span class="logo-i">ı</span>a<span
+      <a routerLink="/" (click)="scrollToTop()" class="logo" [attr.aria-label]="t().header.home">Sebast<span class="logo-i">ı</span>a<span
           class="logo-accent">n</span></a>
-     <a routerLink="/impressum" class="legal">Impressum</a>
+     <a routerLink="/impressum" class="legal">{{ t().footer.legalNotice }}</a>
     </div>
 
     <p class="copyright">&copy; Sebastian Dymarz {{ year }}</p>
 
     <div class="socials">
       <a href="https://github.com/SebastianDymarzDev" target="_blank" rel="noopener"
-        aria-label="GitHub-Profil von Sebastian Dymarz"><img src="images/hero/git.svg" alt="" /></a>
-      <a href="mailto:info@sebastian-dymarz.de" aria-label="E-Mail an info@sebastian-dymarz.de"><img
+        [attr.aria-label]="t().hero.githubLabel"><img src="images/hero/git.svg" alt="" /></a>
+      <a href="mailto:info@sebastian-dymarz.de" [attr.aria-label]="t().hero.mailLabel"><img
           src="images/hero/mail.svg" alt="" /></a>
       <a href="https://www.linkedin.com/in/sebastian-dymarz-658387246" target="_blank" rel="noopener"
-        aria-label="LinkedIn-Profil von Sebastian Dymarz"><img src="images/hero/linkedin.svg" alt="" /></a>
+        [attr.aria-label]="t().hero.linkedinLabel"><img src="images/hero/linkedin.svg" alt="" /></a>
     </div>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-<section class="testimonials" aria-label="Referenzen">
+<section class="testimonials" [attr.aria-label]="t().testimonials.label">
   <img class="blur-shape shadow" src="images/background/31_green_shadow_skills_portfolio.webp" alt="" />
 
   <div class="container">
@@ -13,18 +13,18 @@
       </blockquote>
     </div>
 
-    @if (testimonials.length > 1) {
+    @if (testimonials().length > 1) {
     <div class="controls">
-      <button type="button" class="arrow" aria-label="Vorherige Referenz" (click)="prev()">
+      <button type="button" class="arrow" [attr.aria-label]="t().testimonials.prev" (click)="prev()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 12H5M12 5l-7 7 7 7" />
         </svg>
       </button>
-      @for (t of testimonials; track $index) {
+      @for (item of testimonials(); track $index) {
       <button type="button" class="dot" [class.active]="$index === index()"
-        [attr.aria-label]="'Referenz ' + ($index + 1)" (click)="goTo($index)"></button>
+        [attr.aria-label]="t().testimonials.item + ($index + 1)" (click)="goTo($index)"></button>
       }
-      <button type="button" class="arrow" aria-label="Nächste Referenz" (click)="next()">
+      <button type="button" class="arrow" [attr.aria-label]="t().testimonials.next" (click)="next()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>

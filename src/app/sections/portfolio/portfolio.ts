@@ -1,10 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { LanguageService } from '../../i18n/language.service';
+import { Translations } from '../../i18n/de';
 
 interface Project {
   title: string;
   image: string;
   techStack: string;
-  description: string;
+  /** Schlüssel der Beschreibung in de.ts / en.ts */
+  descriptionKey: keyof Translations['portfolio']['projects'];
   liveUrl: string | null;
   githubUrl: string | null;
 }
@@ -15,14 +18,14 @@ interface Project {
   styleUrl: './portfolio.scss',
 })
 export class Portfolio {
-  // Titel aus den Dateinamen abgeleitet. Tech-Stack, Beschreibung und Links sind Platzhalter.
-  protected readonly projects: Project[] = [
+  protected readonly t = inject(LanguageService).t;
+
+  private readonly projectList: Project[] = [
     {
       title: 'Join',
       image: 'images/portfolio/join.webp',
       techStack: 'JavaScript | HTML | CSS | Firebase',
-      description:
-        'Aufgabenmanager nach dem Kanban-Prinzip. Aufgaben per Drag-and-drop erstellen und organisieren, Nutzern zuweisen und in Kategorien einteilen.',
+      descriptionKey: 'join',
       liveUrl: 'https://sebastian-dymarz.de/projekte/join/',
       githubUrl: 'https://github.com/SebastianDymarzDev/Join',
     },
@@ -30,8 +33,7 @@ export class Portfolio {
       title: 'Poll App',
       image: 'images/portfolio/poll_app.webp',
       techStack: 'Angular | TypeScript | HTML | CSS | Supabase',
-      description:
-        'Eine Umfrage-App, mit der du eigene Umfragen erstellst, abstimmst und die Ergebnisse direkt ansehen kannst. Die Daten werden mit Supabase gespeichert.',
+      descriptionKey: 'pollApp',
       liveUrl: 'https://sebastian-dymarz.de/projekte/poll-app/',
       githubUrl: 'https://github.com/SebastianDymarzDev/poll_app',
     },
@@ -39,8 +41,7 @@ export class Portfolio {
       title: 'Road to 180',
       image: 'images/portfolio/road_to_180.webp',
       techStack: 'JavaScript | HTML | CSS',
-      description:
-        'Ein einfaches Jump-and-Run-Spiel auf Basis eines objektorientierten Ansatzes. Hilf Delauny, Münzen, Pfeile und Dosen zu sammeln. Level für Level geht es tiefer ins Reich der 180, bis zum großen Duell gegen König Bullseye I.',
+      descriptionKey: 'roadTo180',
       liveUrl: 'https://sebastian-dymarz.de/projekte/road-to-180/',
       githubUrl: 'https://github.com/SebastianDymarzDev/Road_to_180',
     },
@@ -48,10 +49,14 @@ export class Portfolio {
       title: 'Pokédex',
       image: 'images/portfolio/pokedex.webp',
       techStack: 'JavaScript | HTML | CSS | API',
-      description:
-        'Ein einfaches Nachschlagewerk auf Basis der PokéAPI, das Informationen zu Pokémon abruft und übersichtlich darstellt.',
+      descriptionKey: 'pokedex',
       liveUrl: 'https://sebastian-dymarz.de/projekte/pokedex/',
       githubUrl: 'https://github.com/SebastianDymarzDev/pokedex',
     },
   ];
+
+  /** Projekte mit der Beschreibung in der aktuellen Sprache */
+  protected readonly projects = computed(() =>
+    this.projectList.map((p) => ({ ...p, description: this.t().portfolio.projects[p.descriptionKey] })),
+  );
 }

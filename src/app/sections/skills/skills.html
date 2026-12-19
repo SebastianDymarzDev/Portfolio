@@ -11,9 +11,9 @@
       }
       <li class="learning">
         <span class="learning-icon" aria-hidden="true"></span>
-        <span>Stetig am Lernen</span>
+        <span>{{ t().skills.learning }}</span>
         <div class="bubble">
-          <p>Ich habe ein besonderes Interesse am Lernen</p>
+          <p>{{ t().skills.bubble }}</p>
           <div class="bubble-skills">
             <div>
               <img src="images/skills/python_color.svg" alt="" />
@@ -29,17 +29,11 @@
     </ul>
 
     <div class="text">
-      <h2 class="section-title">Meine Skills</h2>
-      <p>
-        Diese Technologien habe ich in meinen Projekten eingesetzt, vom Layout mit HTML und CSS bis zur Anwendung mit
-        Angular und TypeScript. Unten im Portfolio siehst du sie im Einsatz.
-      </p>
-      <h3>Suchst du nach <span>weiteren Skills</span>?</h3>
-      <p>
-        Gerade erweitere ich mein Wissen im Backend, und neue Frameworks lerne ich gern dazu. Schreib mir, was du
-        brauchst.
-      </p>
-      <a href="#contact" class="btn btn-green">Kontakt aufnehmen</a>
+      <h2 class="section-title">{{ t().skills.title }}</h2>
+      <p>{{ t().skills.text }}</p>
+      <h3>{{ t().skills.moreBefore }}<span>{{ t().skills.moreHighlight }}</span>{{ t().skills.moreAfter }}</h3>
+      <p>{{ t().skills.moreText }}</p>
+      <a href="#contact" class="btn btn-green">{{ t().skills.cta }}</a>
     </div>
   </div>
 </section>

@@ -4,31 +4,31 @@
   <div class="container hero-content">
     <div class="photo-wrapper">
       <img class="blur-shape photo-shadow" src="images/background/29_photo_shadows.webp" alt="" />
-      <img class="hero-photo" src="images/hero/sebastian_freigestellt.webp" alt="Sebastian Dymarz" />
+      <img class="hero-photo" src="images/hero/sebastian_body_freigestellt.webp" alt="Sebastian Dymarz" />
     </div>
 
     <div class="intro">
       <div class="name-row">
-        <span class="i-am">Ich bin</span>
+        <span class="i-am">{{ t().hero.iAm }}</span>
         <div>
           <h1>Sebastian Dymarz</h1>
-          <p class="role">Frontend-Entwickler</p>
+          <p class="role">{{ t().hero.role }}</p>
         </div>
       </div>
-      <a href="#contact" class="btn btn-green">Lass uns reden!</a>
+      <a href="#contact" class="btn btn-green">{{ t().hero.cta }}</a>
     </div>
 
-    <a href="#about-me" class="scroll-down">Nach unten scrollen &rarr;</a>
+    <a href="#about-me" class="scroll-down">{{ t().hero.scrollDown }} &rarr;</a>
   </div>
 
   <div class="container socials">
     <span class="line"></span>
     <a href="https://github.com/SebastianDymarzDev" target="_blank" rel="noopener"
-      aria-label="GitHub-Profil von Sebastian Dymarz"><img src="images/hero/git.svg" alt="" /></a>
-    <a href="mailto:info@sebastian-dymarz.de" aria-label="E-Mail an info@sebastian-dymarz.de"><img
+      [attr.aria-label]="t().hero.githubLabel"><img src="images/hero/git.svg" alt="" /></a>
+    <a href="mailto:info@sebastian-dymarz.de" [attr.aria-label]="t().hero.mailLabel"><img
         src="images/hero/mail.svg" alt="" /></a>
     <a href="https://www.linkedin.com/in/sebastian-dymarz-658387246" target="_blank" rel="noopener"
-      aria-label="LinkedIn-Profil von Sebastian Dymarz"><img src="images/hero/linkedin.svg" alt="" /></a>
+      [attr.aria-label]="t().hero.linkedinLabel"><img src="images/hero/linkedin.svg" alt="" /></a>
     <a href="mailto:info@sebastian-dymarz.de" class="mail">info@sebastian-dymarz.de</a>
   </div>
 </section>

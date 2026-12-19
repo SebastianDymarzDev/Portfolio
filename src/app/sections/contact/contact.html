@@ -2,53 +2,45 @@
   <img class="blur-shape shadow" src="images/background/33_purple_shadow_footer.webp" alt="" />
 
   <div class="container">
-    <h2 class="section-title">Kontakt</h2>
+    <h2 class="section-title">{{ t().contact.title }}</h2>
 
     <div class="contact-inner">
       <div class="text">
-        <h3>Hast du ein Problem zu lösen?</h3>
-        <p>
-          Ich suche eine Stelle in der IT. Im Frontend bin ich zu Hause, gerade arbeite ich mich ins Backend ein, und
-          auch für andere Bereiche bin ich offen. Erzähl mir, woran du arbeitest, und wir schauen gemeinsam, ob es
-          passt.
-        </p>
-        <p>Du suchst Verstärkung für dein IT-Team? <strong>Schreib mir!</strong></p>
+        <h3>{{ t().contact.heading }}</h3>
+        <p>{{ t().contact.text }}</p>
+        <p>{{ t().contact.teamQuestion }}<strong>{{ t().contact.teamCta }}</strong></p>
       </div>
 
       <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
         <div class="field" [class.error]="showError(name)" [class.valid]="showValid(name)">
-          <input type="text" name="name" placeholder="Dein Name" required [pattern]="notBlankPattern"
+          <input type="text" name="name" [placeholder]="t().contact.namePlaceholder" required [pattern]="notBlankPattern"
             [(ngModel)]="data.name" #name="ngModel" />
           <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
           <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
           @if (showError(name)) {
-          <span class="error-msg">Bitte gib deinen Namen ein</span>
+          <span class="error-msg">{{ t().contact.nameError }}</span>
           }
         </div>
 
         <div class="field" [class.error]="showError(email)" [class.valid]="showValid(email)">
-          <input type="email" name="email" placeholder="Deine Email" required [pattern]="emailPattern"
+          <input type="email" name="email" [placeholder]="t().contact.emailPlaceholder" required [pattern]="emailPattern"
             [(ngModel)]="data.email" #email="ngModel" />
           <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
           <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
           @if (showError(email)) {
           <span class="error-msg">
-            @if (email.hasError('required')) {
-            Bitte gib deine E-Mail-Adresse ein
-            } @else {
-            Bitte gib eine gültige E-Mail-Adresse ein
-            }
+            {{ email.hasError('required') ? t().contact.emailRequired : t().contact.emailInvalid }}
           </span>
           }
         </div>
 
         <div class="field field-textarea" [class.error]="showError(message)" [class.valid]="showValid(message)">
-          <textarea name="message" placeholder="Deine Nachricht" rows="6" required [pattern]="notBlankPattern"
+          <textarea name="message" [placeholder]="t().contact.messagePlaceholder" rows="6" required [pattern]="notBlankPattern"
             [(ngModel)]="data.message" #message="ngModel"></textarea>
           <img class="state-icon icon-error" src="images/assets/exclamation_mark.svg" alt="" />
           <img class="state-icon icon-valid" src="images/assets/hook.svg" alt="" />
           @if (showError(message)) {
-          <span class="error-msg">Bitte gib deine Nachricht ein</span>
+          <span class="error-msg">{{ t().contact.messageError }}</span>
           }
         </div>
 
@@ -56,13 +48,11 @@
           <label class="privacy">
             <input type="checkbox" name="privacy" required [(ngModel)]="data.privacy" #privacy="ngModel" />
             <span>
-              Ich habe die <a routerLink="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und stimme der
-              Verarbeitung
-              meiner Daten wie beschrieben zu.
+              {{ t().contact.privacyBefore }}<a routerLink="/datenschutz" target="_blank">{{ t().contact.privacyLink }}</a>{{ t().contact.privacyAfter }}
             </span>
           </label>
           @if (privacy.dirty && !data.privacy) {
-          <span class="error-msg">Bitte akzeptiere die Datenschutzerklärung.</span>
+          <span class="error-msg">{{ t().contact.privacyError }}</span>
           }
         </div>
 
@@ -71,18 +61,18 @@
           [(ngModel)]="data.website" />
 
         <button type="submit" class="btn btn-green" [disabled]="contactForm.invalid || status() === 'sending'">
-          {{ status() === 'sending' ? 'Wird gesendet …' : 'Nachricht senden :)' }}
+          {{ status() === 'sending' ? t().contact.sending : t().contact.send }}
         </button>
 
         @if (status() === 'success') {
-        <p class="sent-note">Danke für deine Nachricht! Ich melde mich so schnell wie möglich.</p>
+        <p class="sent-note">{{ t().contact.success }}</p>
         } @else if (status() === 'error') {
-        <p class="sent-note error">Das Senden hat nicht geklappt. Schreib mir gern direkt an info&#64;sebastian-dymarz.de.</p>
+        <p class="sent-note error">{{ t().contact.error }}</p>
         }
       </form>
     </div>
 
-    <button type="button" class="to-top" aria-label="Nach oben" (click)="scrollToTop()">
+    <button type="button" class="to-top" [attr.aria-label]="t().contact.toTop" (click)="scrollToTop()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>

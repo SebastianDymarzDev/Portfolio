@@ -1,7 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
-type Lang = 'de' | 'en';
+import { Lang, LanguageService } from '../../i18n/language.service';
 
 @Component({
   selector: 'app-header',
@@ -10,14 +9,26 @@ type Lang = 'de' | 'en';
   styleUrl: './header.scss',
 })
 export class Header {
-  // Sprachumschaltung ist vorerst nur optisch, Übersetzungen folgen später.
-  protected readonly lang = signal<Lang>('de');
+  private readonly language = inject(LanguageService);
+  protected readonly lang = this.language.lang;
+  protected readonly t = this.language.t;
+
+  protected readonly menuOpen = signal(false);
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
 
   protected setLang(lang: Lang): void {
-    this.lang.set(lang);
+    this.language.setLang(lang);
   }
 
   protected scrollToTop(): void {
+    this.closeMenu();
     window.scrollTo({ top: 0 });
   }
 }

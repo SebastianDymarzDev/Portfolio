@@ -6,19 +6,27 @@
   flex-direction: column;
   justify-content: space-between;
   isolation: isolate;
+  overflow: clip;
 }
 
 .hero-curve {
+  /* Oberkante = Hoehe, auf der der Bogen rechts auslaeuft:
+     bis 1440px auf 40 % (hinter der Schrift), danach steigt er,
+     bei ca. 2560px endet er oben rechts in der Ecke. */
+  --curve-top: clamp(var(--header-height), calc(40% - (100vw - 1440px) * 0.265), 40%);
   position: absolute;
-  inset: auto 0 0 0;
+  top: var(--curve-top);
+  left: 0;
   width: 100%;
-  height: 75%;
-  object-fit: cover;
-  object-position: top;
-  z-index: -1;
+  /* Hoehe so, dass der Bogen am Foto immer bei 80 % der Section liegt */
+  height: calc((80% - var(--curve-top)) * 2.54);
+  object-fit: fill; /* nur in der Breite strecken */
+  z-index: 1; /* liegt ueber dem Foto, der Bogen schneidet den Koerper ab */
+  pointer-events: none;
 }
 
 .hero-content {
+  position: relative;
   display: flex;
   align-items: center;
   flex: 1;
@@ -28,14 +36,19 @@
 .photo-wrapper {
   position: relative;
   flex: 0 0 auto;
-  width: min(32%, 420px);
-  aspect-ratio: 554 / 780;
+  z-index: 0;
+  align-self: flex-end;
+  width: min(38%, 520px);
+  aspect-ratio: 882 / 1206;
+  /* Unterkante knapp unter den Bogen legen. Der Bogen haengt nur von der
+     Hoehe der Section ab, deshalb rechnet der Wert mit vh. */
+  margin-bottom: calc(0.2 * min(100vh, 1000px) - 180px);
 }
 
 .photo-shadow {
-  left: -40%;
-  top: -15%;
-  width: 170%;
+  left: -15%;
+  top: 0;
+  width: 150%;
   max-width: none;
 }
 
@@ -46,11 +59,18 @@
   object-position: bottom;
 }
 
+.intro,
+.scroll-down,
+.socials {
+  position: relative;
+  z-index: 2;
+}
+
 .intro {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 24px;
   margin-left: auto;
 }
 
@@ -63,18 +83,19 @@
 .i-am {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: clamp(40px, 4.5vw, 64px);
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1;
 }
 
 h1 {
-  font-size: clamp(36px, 5.2vw, 76px);
+  font-size: clamp(36px, 4.7vw, 68px);
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .role {
-  font-size: clamp(28px, 4vw, 58px);
+  font-size: clamp(26px, 3.6vw, 52px);
   color: var(--purple);
   text-transform: uppercase;
 }
@@ -121,6 +142,31 @@ h1 {
   }
 }
 
+/* 901 bis 1439px: Bogen mit fester Proportion (wie bei 1440), damit er nicht steil wird */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .hero-curve {
+    height: 63.5vw;
+    top: calc(80% - 0.394 * 63.5vw);
+  }
+
+  .photo-wrapper {
+    width: min(44%, 520px, 52vh);
+  }
+
+  /* Schrift etwas kleiner, damit der Name neben dem groesseren Foto Platz hat */
+  .i-am {
+    font-size: 3vw;
+  }
+
+  h1 {
+    font-size: 4.4vw;
+  }
+
+  .role {
+    font-size: 3.35vw;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-content {
     flex-direction: column;
@@ -129,14 +175,104 @@ h1 {
   }
 
   .photo-wrapper {
+    align-self: center;
     width: min(80%, 360px);
+    margin-bottom: 0;
   }
 
   .intro {
     margin-left: 0;
   }
 
+  /* Tablet und mobil: flacher Bogen direkt unter dem Foto statt des gestreckten Bildes */
+  .hero-curve {
+    display: none;
+  }
+
+  .intro::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -110px;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 100vh;
+    background: url('/images/background/28_hero_background.webp') no-repeat;
+    /* nur das linke, flache Drittel des Bogens zeigen */
+    background-size: 300vw auto;
+    background-position: 0 calc(24px - 87.4vw);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content {
+    gap: 32px;
+    padding-top: 0;
+  }
+
+  .photo-wrapper {
+    width: min(92%, 400px);
+  }
+
+  .photo-shadow {
+    left: -25%;
+    top: 12%;
+  }
+
+  .intro::before {
+    top: -90px;
+  }
+
+
+  .name-row {
+    gap: 8px;
+  }
+
+  /* "Ich bin" so gross, dass es genau so hoch ist wie Name und Rolle */
+  .i-am {
+    font-size: min(4.4vw, 21px);
+    line-height: 1;
+  }
+
   h1 {
-    white-space: normal;
+    font-size: min(7.4vw, 34px);
+  }
+
+  .role {
+    font-size: min(5.2vw, 24px);
+    line-height: 1.3;
+  }
+
+  /* Mobil ohne Mail-Adresse und "Nach unten scrollen" */
+  .scroll-down,
+  .socials .mail {
+    display: none;
+  }
+
+  .socials {
+    justify-content: center;
+
+    .line {
+      left: 0;
+      width: calc(50% - 90px);
+    }
+  }
+}
+/* Englisch: "I am" ist kuerzer als "Ich bin", deshalb groesser,
+   damit es wieder so hoch ist wie Name und Titel */
+.i-am:lang(en) {
+  font-size: clamp(44px, 4.75vw, 68px);
+}
+
+@media (min-width: 901px) and (max-width: 1439px) {
+  .i-am:lang(en) {
+    font-size: 4.45vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .i-am:lang(en) {
+    font-size: min(6.5vw, 31px);
   }
 }

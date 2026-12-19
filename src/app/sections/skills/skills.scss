@@ -155,6 +155,7 @@
 
   h3 {
     font-size: clamp(24px, 2.2vw, 32px);
+    text-wrap: balance; /* gleichmaessig umbrechen statt ein Wort allein in der zweiten Zeile */
     font-weight: 700;
 
     span {
@@ -176,5 +177,47 @@
   .skill-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
+  }
+}
+
+/* Mobil: Titel und Text, dann Icons, dann "weitere Skills" mit Button */
+@media (max-width: 600px) {
+  .skills-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .text {
+    display: contents;
+
+    .section-title,
+    >p:first-of-type {
+      order: 1;
+    }
+
+    h3,
+    >p:last-of-type,
+    .btn {
+      order: 3;
+    }
+  }
+
+  .skill-grid {
+    order: 2;
+    gap: 24px 12px;
+    width: 100%;
+    margin-block: 24px;
+
+    li {
+      min-width: 0;
+      font-size: clamp(12px, 3.8vw, 16px);
+    }
+
+    img,
+    .learning .learning-icon {
+      width: clamp(44px, 14vw, 60px);
+      height: clamp(44px, 14vw, 60px);
+    }
   }
 }
