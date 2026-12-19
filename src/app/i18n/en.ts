@@ -23,25 +23,25 @@ export const en: Translations = {
   aboutMe: {
     title: 'About me',
     intro:
-      "I'm a career changer: as a master craftsman in assembly and car body construction, I led several teams of up to 80 employees in the automotive industry. Now I'm turning my long-standing interest in IT into a profession through further training. I love how a few lines of code can solve real problems, and I still build my own PCs to this day.",
+      "I’m a career changer: As a master technician in assembly and auto body repair, I led several teams of up to 80 employees in the automotive industry. Now I’m turning my long-standing interest in IT into a career through continuing education. I’m fascinated by how a few lines of code can solve real-world problems, and I still build my own PCs to this day.",
     location:
-      "I live in Wittingen (Lower Saxony) and I'm looking for a position in the region. For exciting projects, I'm also open to remote work.",
+      "I live in Wittingen (Lower Saxony) and am looking for a job in the region. I'm also open to remote work for exciting projects.",
     learning:
-      "I'm always learning and I'm currently expanding my backend skills. Next up is further training as a DevSecOps engineer and in agentic engineering.",
+      "I'm constantly learning and am currently expanding my knowledge of backend development. Next up are training courses to become a DevSecOps Engineer and in Agentic Engineering.",
     problemSolving:
-      'I approach problems in a structured way: break them down, try things out, keep at it. I learn from every challenge, and when it helps, I reach out to the team.',
+      'I take a structured approach to problems: break them down, try things out, and keep at it. I learn from every challenge, and if it helps, I seek input from the team.',
     photoAlt: 'Portrait of Sebastian Dymarz',
   },
   skills: {
     title: 'My Skills',
     learning: 'Continually learning',
     bubble: 'I have a special interest in learning',
-    text: "I've used these technologies in my projects, from layouts with HTML and CSS to applications with Angular and TypeScript. You can see them in action in the portfolio below.",
+    text: "I've used these technologies in my projects, from layout with HTML and CSS to applications built with Angular and TypeScript. You can see them in action in my portfolio below.",
     moreBefore: 'Looking for ',
     moreHighlight: 'another skill',
     moreAfter: '?',
     moreText:
-      "I'm currently expanding my backend knowledge, and I enjoy learning new frameworks. Tell me what you need.",
+      "I'm currently expanding my knowledge of backend development, and I enjoy learning new frameworks. Let me know what you need.",
     cta: 'Get in touch',
   },
   portfolio: {
@@ -51,12 +51,12 @@ export const en: Translations = {
     liveTest: 'Live test',
     github: 'Github',
     projects: {
-      join: 'Task manager inspired by the Kanban system. Create and organize tasks using drag and drop, assign users and sort them into categories.',
+      join: 'Task manager based on the Kanban principle. Create and organize tasks using drag-and-drop, assign them to users, and categorize them.',
       pollApp:
-        'A poll app that lets you create your own polls, vote and see the results right away. The data is stored with Supabase.',
+        'A survey app that lets you create and conduct your own surveys and view the results right away. The data is stored using Supabase.',
       roadTo180:
-        'A simple jump-and-run game based on an object-oriented approach. Help Delauny collect coins, darts and cans. Level by level, you go deeper into the realm of 180, all the way to the big showdown against King Bullseye I.',
-      pokedex: 'A simple reference app based on the PokéAPI that fetches information about Pokémon and displays it clearly.',
+        'A simple platformer based on an object-oriented approach. Help Delauny collect coins, arrows, and cans. Level by level, you’ll venture deeper into the realm of 180, until you face off against King Bullseye I in the grand duel.',
+      pokedex: 'A simple reference tool based on the PokéAPI that retrieves information about Pokémon and displays it in a clear and organized manner.',
     },
   },
   testimonials: {
@@ -66,7 +66,7 @@ export const en: Translations = {
     item: 'Testimonial ',
     items: [
       {
-        text: 'The time spent together and the exchange with Sebastian during our training were extremely intense, but above all really cool! Whether tinkering with tricky bugs together, giving honest project feedback or motivating each other when things got tough, the chemistry was just right. A super reliable guy with strong drive whom I can recommend to any team.',
+        text: 'The time we spent together and our interactions with Sebastian during our training were extremely intense, but above all, really cool! Whether we were working together to figure out tricky bugs, giving honest project feedback, or motivating each other when things got tough—we just clicked. He’s a super reliable guy with a strong drive, and I can’t recommend him enough to any team.',
         author: 'Denis Bode - Team partner (Urlaubsblog)',
       },
     ],
@@ -74,8 +74,8 @@ export const en: Translations = {
   contact: {
     title: 'Contact',
     heading: 'Got a problem to solve?',
-    text: "I'm looking for a position in IT. Frontend is my home, I'm currently getting into backend, and I'm open to other areas too. Tell me what you're working on, and let's see together if it's a fit.",
-    teamQuestion: 'Looking for reinforcement for your IT team? ',
+    text: "I'm looking for a job in IT. I'm most comfortable with front-end development, but I'm currently learning back-end development, and I'm open to other areas as well. Tell me what you're working on, and let's see if it's a good fit.",
+    teamQuestion: 'Are you looking to expand your IT team? ',
     teamCta: 'Contact me!',
     namePlaceholder: 'Your name',
     nameError: 'Please enter your name',

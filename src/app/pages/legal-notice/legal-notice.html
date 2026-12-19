@@ -1,45 +1,91 @@
 <section class="legal-page">
   <div class="container">
-    <h1 class="legal-title">Impressum</h1>
+    @if (lang() === 'en') {
+      <h1 class="legal-title">Legal Notice</h1>
 
-    <div class="legal-content">
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <ul>
-        <li>Sebastian Dymarz</li>
-        <li>Schneflinger Weg 14</li>
-        <li>29378 Wittingen</li>
-      </ul>
+      <div class="legal-content">
+        <h2>Information pursuant to § 5 DDG</h2>
+        <ul>
+          <li>Sebastian Dymarz</li>
+          <li>Schneflinger Weg 14</li>
+          <li>29378 Wittingen</li>
+        </ul>
 
-      <h3>Kontakt</h3>
-      Telefon: <a href="tel:+491755972522">0175 5972522</a><br />
-      <p>E-Mail: <a href="mailto:info@sebastian-dymarz.de">info@sebastian-dymarz.de</a></p>
+        <h3>Contact</h3>
+        <p>
+          Phone: <a href="tel:+491755972522">0175 5972522</a><br />
+          Email: <a href="mailto:info@sebastian-dymarz.de">info&#64;sebastian-dymarz.de</a>
+        </p>
 
-      <h2>Zweck dieser Website</h2>
-      <p>
-        Das ist das private Portfolio von Sebastian Dymarz. Er zeigt hier seine Projekte in der
-        Webentwicklung, und Arbeitgeber oder Auftraggeber können ihn darüber erreichen.
-      </p>
+        <h2>Purpose of This Website</h2>
+        <p>
+          This is Sebastian Dymarz’s personal portfolio. Here, he showcases his web development projects, and
+          employers or clients can contact him through this site.
+        </p>
 
-      <h2>Haftung für Inhalte</h2>
-      <p>
-        Die Inhalte dieser Website wurden mit großer Sorgfalt erstellt. Für ihre Richtigkeit,
-        Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden.
-      </p>
+        <h2>Liability for Content</h2>
+        <p>
+          The content of this website has been compiled with great care. However, no guarantee can be given as to
+          its accuracy, completeness, or timeliness.
+        </p>
 
-      <h2>Haftung für Links</h2>
-      <p>
-        Diese Website enthält Links zu externen Websites, zum Beispiel zu GitHub. Für deren Inhalte
-        sind ausschließlich die jeweiligen Betreiber verantwortlich. Rechtswidrige Inhalte waren zum
-        Zeitpunkt der Verlinkung nicht erkennbar. Werden solche bekannt, wird der Link umgehend entfernt.
-      </p>
+        <h2>Liability for Links</h2>
+        <p>
+          This website contains links to external websites, such as GitHub. The respective operators are solely
+          responsible for the content of those sites. No illegal content was apparent at the time the links were
+          added. Should such content become known, the link will be removed immediately.
+        </p>
 
-      <h2>Urheberrecht</h2>
-      <p>
-        Texte, Bilder und Code dieser Website stammen von Sebastian Dymarz, sofern nicht anders
-        angegeben. Die Logos der verwendeten Technologien sind Marken ihrer jeweiligen Inhaber.
-      </p>
+        <h2>Copyright</h2>
+        <p>
+          Texts, images, and code on this website are the work of Sebastian Dymarz, unless otherwise noted. The logos
+          of the technologies used are trademarks of their respective owners.
+        </p>
 
-      <p>Stand: 18.12.2026</p>
-    </div>
+        <p>Last updated: December 18, 2026</p>
+      </div>
+    } @else {
+      <h1 class="legal-title">Impressum</h1>
+
+      <div class="legal-content">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <ul>
+          <li>Sebastian Dymarz</li>
+          <li>Schneflinger Weg 14</li>
+          <li>29378 Wittingen</li>
+        </ul>
+
+        <h3>Kontakt</h3>
+        Telefon: <a href="tel:+491755972522">0175 5972522</a><br />
+        <p>E-Mail: <a href="mailto:info@sebastian-dymarz.de">info@sebastian-dymarz.de</a></p>
+
+        <h2>Zweck dieser Website</h2>
+        <p>
+          Das ist das private Portfolio von Sebastian Dymarz. Er zeigt hier seine Projekte in der
+          Webentwicklung, und Arbeitgeber oder Auftraggeber können ihn darüber erreichen.
+        </p>
+
+        <h2>Haftung für Inhalte</h2>
+        <p>
+          Die Inhalte dieser Website wurden mit großer Sorgfalt erstellt. Für ihre Richtigkeit,
+          Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden.
+        </p>
+
+        <h2>Haftung für Links</h2>
+        <p>
+          Diese Website enthält Links zu externen Websites, zum Beispiel zu GitHub. Für deren Inhalte
+          sind ausschließlich die jeweiligen Betreiber verantwortlich. Rechtswidrige Inhalte waren zum
+          Zeitpunkt der Verlinkung nicht erkennbar. Werden solche bekannt, wird der Link umgehend entfernt.
+        </p>
+
+        <h2>Urheberrecht</h2>
+        <p>
+          Texte, Bilder und Code dieser Website stammen von Sebastian Dymarz, sofern nicht anders
+          angegeben. Die Logos der verwendeten Technologien sind Marken ihrer jeweiligen Inhaber.
+        </p>
+
+        <p>Stand: 18.12.2026</p>
+      </div>
+    }
   </div>
 </section>

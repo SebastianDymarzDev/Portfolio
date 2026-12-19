@@ -30,17 +30,16 @@
     </button>
   </div>
 
-  @if (menuOpen()) {
-    <nav class="mobile-menu">
-      <a routerLink="/" fragment="about-me" (click)="closeMenu()">{{ t().header.aboutMe }}</a>
-      <a routerLink="/" fragment="skills" (click)="closeMenu()">{{ t().header.skills }}</a>
-      <a routerLink="/" fragment="portfolio" (click)="closeMenu()">{{ t().header.portfolio }}</a>
-      <a routerLink="/" fragment="contact" (click)="closeMenu()">{{ t().header.contact }}</a>
-      <div class="mobile-lang">
-        <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
-        <span>/</span>
-        <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
-      </div>
-    </nav>
-  }
+      <!-- Mobiles Menue: immer im DOM, damit es von rechts hereingleiten kann -->
+  <nav class="mobile-menu" [class.open]="menuOpen()" [inert]="!menuOpen()">
+    <a routerLink="/" fragment="about-me" (click)="closeMenu()">{{ t().header.aboutMe }}</a>
+    <a routerLink="/" fragment="skills" (click)="closeMenu()">{{ t().header.skills }}</a>
+    <a routerLink="/" fragment="portfolio" (click)="closeMenu()">{{ t().header.portfolio }}</a>
+    <a routerLink="/" fragment="contact" (click)="closeMenu()">{{ t().header.contact }}</a>
+    <div class="mobile-lang">
+      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      <span>/</span>
+      <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
+    </div>
+  </nav>
 </header>
